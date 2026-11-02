@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-const ROMS_RELEASE_TIME = new Date("2026-11-01T00:00:00-04:00").getTime();
-
 function getCountdownParts(milliseconds) {
   const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
   const days = Math.floor(totalSeconds / 86400);
@@ -22,36 +20,44 @@ export default function Hero({ content }) {
   const [isMuted, setIsMuted] = useState(true);
   const [showVideo, setShowVideo] = useState(false);
   const [isSocialsOpen, setIsSocialsOpen] = useState(false);
-  const [timeUntilRomsRelease, setTimeUntilRomsRelease] = useState(() =>
-    Math.max(0, ROMS_RELEASE_TIME - Date.now()),
+  const featuredRelease = content.featuredRelease;
+  const releaseTime = featuredRelease?.releaseDate
+    ? new Date(featuredRelease.releaseDate).getTime()
+    : 0;
+  const [timeUntilRelease, setTimeUntilRelease] = useState(() =>
+    Math.max(0, releaseTime - Date.now()),
   );
   const showHeroPromo = content.showHeroPromo !== false;
   const showHeroPlatforms = content.showHeroPlatforms !== false;
   const showHeroCommunity = content.showHeroCommunity !== false;
-  const isRomsReleased = timeUntilRomsRelease === 0;
-  const countdownParts = getCountdownParts(timeUntilRomsRelease);
-  const hasRomsTrackLinks = content.romsTrackLinks?.length === content.heroReleaseLinks?.length
-    && content.romsTrackLinks.every((platform) => platform.href);
-  const heroReleaseLinks = isRomsReleased && hasRomsTrackLinks
-    ? content.romsTrackLinks
+  const isReleaseAvailable = timeUntilRelease === 0;
+  const countdownParts = getCountdownParts(timeUntilRelease);
+  const hasFeaturedTrackLinks = featuredRelease?.platformLinks?.length
+    && featuredRelease.platformLinks.every((platform) => platform.href);
+  const heroReleaseLinks = isReleaseAvailable && hasFeaturedTrackLinks
+    ? featuredRelease.platformLinks
     : content.heroReleaseLinks;
+  const heroTitle = featuredRelease?.title || "";
+  const heroStatus = featuredRelease?.announcement || `${heroTitle} Out Now`;
+  const heroVideo = featuredRelease?.heroVideo || featuredRelease?.backgroundVideo || "";
+  const heroImage = featuredRelease?.heroImage || featuredRelease?.backgroundImage || "";
 
   useEffect(() => {
     const updateCountdown = () => {
-      setTimeUntilRomsRelease(Math.max(0, ROMS_RELEASE_TIME - Date.now()));
+      setTimeUntilRelease(Math.max(0, releaseTime - Date.now()));
     };
 
     updateCountdown();
     const interval = window.setInterval(updateCountdown, 1000);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [releaseTime]);
 
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function updateVideoMode() {
-      setShowVideo(Boolean(content.heroVideo) && !reducedMotionQuery.matches);
+      setShowVideo(Boolean(heroVideo) && !reducedMotionQuery.matches);
     }
 
     updateVideoMode();
@@ -69,7 +75,7 @@ export default function Hero({ content }) {
         reducedMotionQuery.removeListener(updateVideoMode);
       }
     };
-  }, [content.heroVideo]);
+  }, [heroVideo]);
 
   useEffect(() => {
     function handleExternalSound(event) {
@@ -116,9 +122,9 @@ export default function Hero({ content }) {
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 sm:px-8">
       <div className="absolute inset-0">
-        {content.heroImage ? (
+        {heroImage ? (
           <img
-            src={content.heroImage}
+            src={heroImage}
             alt="Dark cinematic background"
             fetchPriority="high"
             className="absolute inset-0 h-full w-full object-cover opacity-75 blur-[1px]"
@@ -134,10 +140,10 @@ export default function Hero({ content }) {
             loop
             playsInline
             preload="metadata"
-            poster={content.heroImage || undefined}
+            poster={heroImage || undefined}
             className="absolute inset-0 h-full w-full object-cover opacity-85"
           >
-            <source src={content.heroVideo} type="video/mp4" />
+            <source src={heroVideo} type="video/mp4" />
           </video>
         ) : null}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_30%),linear-gradient(180deg,rgba(0,0,0,0.16),rgba(0,0,0,0.42))]" />
@@ -206,20 +212,20 @@ export default function Hero({ content }) {
             {isMuted ? "Tap for Sound" : "Sound On"}
           </button>
         ) : null}
-        {content.heroTeaserTitle ? (
+        {heroTitle ? (
           <div className="reveal-up reveal-delay-1 text-center">
             <p className="text-soft-glow text-2xl font-black uppercase tracking-[0.16em] text-white sm:text-3xl">
-              {content.heroTeaserTitle}
+              {heroTitle}
             </p>
-            {content.heroTeaserStatus && isRomsReleased ? (
+            {heroStatus && isReleaseAvailable ? (
               <p className="mt-2 text-[0.78rem] font-bold uppercase tracking-[0.42em] text-[#d94a4a] sm:text-[0.82rem]">
-                {content.heroTeaserStatus}
+                {heroStatus}
               </p>
             ) : null}
-            {content.heroTeaserStatus && !isRomsReleased ? (
+            {heroStatus && !isReleaseAvailable ? (
               <div
                 className="mt-5 flex w-full max-w-xl flex-wrap items-stretch justify-center gap-2 rounded-2xl border border-white/15 bg-black/55 p-2 shadow-[0_14px_40px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:flex-nowrap sm:gap-3 sm:p-3"
-                aria-label="Time until R.O.M.S. releases"
+                aria-label={`Time until ${heroTitle} releases`}
                 role="timer"
               >
                 {countdownParts.map((part) => (
