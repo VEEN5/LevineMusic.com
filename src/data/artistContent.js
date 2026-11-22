@@ -115,7 +115,7 @@ export const artistContent = {
   contact: {
     bookingEmail: "Levinesmith246@gmail.com",
     socialLinks: [
-      { label: "Instagram", href: "https://www.instagram.com/levinesmith_" },
+      { label: "Instagram", href: "https://www.instagram.com/levinenivel/" },
       { label: "TikTok", href: "https://www.tiktok.com/@saylevine" },
     ],
   },
