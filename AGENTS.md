@@ -6,12 +6,12 @@ This repository powers `enivelmusic.com`. Preserve the existing visual system: d
 
 All release-specific website data lives in `src/data/artistContent.js`.
 
-- The `releases` array is the release catalog.
-- Its first item is automatically the homepage feature and the first item on the Music page.
-- Older items remain in the array, preserving their links and video playback.
+- The `releases` array is the Music-page catalog, ordered oldest to newest.
+- Add a new release at the end, preserving all earlier releases, links, and playback.
+- `homepageFeature` controls the homepage independently, so a video campaign can feature an existing song without changing Music-page order.
 - Do not add song-specific conditions or duplicate song data in React components.
 
-For each new release, add one new object at the top of `releases` with:
+For each new release, add one new object at the end of `releases` with:
 
 ```js
 {
@@ -50,7 +50,7 @@ Ask for any missing items before editing:
 6. Release date/time and timezone, if it is not already out.
 7. Optional release description and watermark text.
 
-After receiving the materials, add the new release object first, add its assets, and leave all earlier releases intact. The homepage automatically follows the first catalog item, including its title, announcement, video, and links.
+After receiving the materials, add the new release object last, add its assets, and leave all earlier releases intact. Update `homepageFeature` only when the new song or campaign should replace the current homepage feature.
 
 ## Validation and deployment
 

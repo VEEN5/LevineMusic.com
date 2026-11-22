@@ -9,19 +9,15 @@ const artistProfileLinks = [
   { label: "YouTube", href: "https://www.youtube.com/@Levinesmith" },
 ];
 
-// Release catalog: the first item is always the featured homepage release.
-// Add future releases at the top and keep prior releases below it.
+const mournPlatformLinks = [
+  { label: "Spotify", href: "https://open.spotify.com/track/4CeKpL7nDatODvuUmgHZFV" },
+  { label: "Apple Music", href: "https://music.apple.com/us/album/mourn-single/6816171905" },
+  { label: "SoundCloud", href: "https://soundcloud.com/levinesmith/mourn?si=7dbebf47c92e4b5288084687a088db14&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" },
+  { label: "YouTube", href: "https://youtu.be/_DsX5Mk0UR8?si=1hHmzZABKOjACqF4" },
+];
+
+// Release catalog: oldest to newest for the Music-page navigation.
 const releases = [
-  {
-    title: "R.O.M.S.", subtitle: "Music", description: "", backgroundImage: romsCover,
-    backgroundVideo: "/roms-hero.mp4", coverArt: romsCover, watermark: "R.O.M.S.",
-    platformLinks: [
-      { label: "Spotify", href: "https://open.spotify.com/album/2RUlTkX1aUIxB8FaZcCo8v" },
-      { label: "Apple Music", href: "https://music.apple.com/us/album/r-o-m-s/6827395828?i=6827395829" },
-      { label: "SoundCloud", href: "https://soundcloud.com/levinesmith/r-o-m-s-ft-sinner" },
-      { label: "YouTube", href: "https://youtu.be/5qSZ68pFnaM" },
-    ],
-  },
   {
     title: "Temptation", subtitle: "Music",
     description: "Levine - I do not think the music world is dark. I think where people come from is what makes their music dark. Life is fun, but it has a dark side too, and I think that is what makes it relatable. We have all been through things. Hope you enjoy.",
@@ -73,20 +69,32 @@ const releases = [
     title: "Mourn", subtitle: "Music",
     description: "For anyone who’s been in a toxic relationship, it can feel contradictory. Two people can both be hurting and feel like victims, but they may express their pain differently. Sometimes you’re left watching each other mourn what the relationship became, even while you still miss each other.",
     backgroundImage: mournCover, backgroundVideo: "/mourn-hero.mp4", coverArt: mournCover, watermark: "MOURN",
+    platformLinks: mournPlatformLinks,
+  },
+  {
+    title: "R.O.M.S.", subtitle: "Music", description: "", backgroundImage: romsCover,
+    backgroundVideo: "/roms-hero.mp4", coverArt: romsCover, watermark: "R.O.M.S.",
     platformLinks: [
-      { label: "Spotify", href: "https://open.spotify.com/track/4CeKpL7nDatODvuUmgHZFV" },
-      { label: "Apple Music", href: "https://music.apple.com/us/album/mourn-single/6816171905" },
-      { label: "SoundCloud", href: "https://soundcloud.com/levinesmith/mourn?si=7dbebf47c92e4b5288084687a088db14&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" },
-      { label: "YouTube", href: "https://youtu.be/_DsX5Mk0UR8?si=1hHmzZABKOjACqF4" },
+      { label: "Spotify", href: "https://open.spotify.com/album/2RUlTkX1aUIxB8FaZcCo8v" },
+      { label: "Apple Music", href: "https://music.apple.com/us/album/r-o-m-s/6827395828?i=6827395829" },
+      { label: "SoundCloud", href: "https://soundcloud.com/levinesmith/r-o-m-s-ft-sinner" },
+      { label: "YouTube", href: "https://youtu.be/5qSZ68pFnaM" },
     ],
   },
 ];
 
-const featuredRelease = releases[0];
+const homepageFeature = {
+  title: "Mourn Music Video",
+  announcement: "Mourn Music Video Out Now",
+  releaseDate: "2026-11-22T19:00:00-05:00",
+  backgroundImage: mournCover,
+  backgroundVideo: "/mourn-music-video.mp4",
+  platformLinks: mournPlatformLinks,
+};
 
 export const artistContent = {
   artistName: "Levine",
-  featuredRelease,
+  featuredRelease: homepageFeature,
   heroReleaseLinks: artistProfileLinks,
   heroMusicLabel: "Levine's Music",
   showHeroPromo: false,
