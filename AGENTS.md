@@ -51,7 +51,7 @@ Ask for any missing items before editing:
 6. Release date/time and timezone, if it is not already out.
 7. Optional release description and watermark text.
 
-After receiving the materials, add the new release object last, add its assets, and leave all earlier releases intact. Update `homepageFeature` only when the new song or campaign should replace the current homepage feature. A valid `primaryCta` replaces the pre-release countdown with a prominent direct link.
+After receiving the materials, add the new release object last, add its assets, and leave all earlier releases intact. Update `homepageFeature` only when the new song or campaign should replace the current homepage feature. A valid `primaryCta` appears alongside the pre-release countdown as a prominent direct link.
 
 ## Validation and deployment
 

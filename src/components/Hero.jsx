@@ -223,7 +223,7 @@ export default function Hero({ content }) {
                 {heroStatus}
               </p>
             ) : null}
-            {heroStatus && !isReleaseAvailable && !primaryCta?.href ? (
+            {heroStatus && !isReleaseAvailable ? (
               <div
                 className="mt-5 flex w-full max-w-xl flex-wrap items-stretch justify-center gap-2 rounded-2xl border border-white/15 bg-black/55 p-2 shadow-[0_14px_40px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:flex-nowrap sm:gap-3 sm:p-3"
                 aria-label={`Time until ${heroTitle} releases`}
