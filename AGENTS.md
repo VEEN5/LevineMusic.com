@@ -25,6 +25,7 @@ For each new release, add one new object at the end of `releases` with:
   watermark: "SONG TITLE", // Optional
   releaseDate: "2026-12-31T00:00:00-05:00", // Optional; future dates show the homepage countdown
   announcement: "Official Song Title Out Now", // Optional; this is the post-release homepage text
+  primaryCta: { label: "Watch Official Song Title", href: "https://..." }, // Optional homepage campaign button
   platformLinks: [
     { label: "Spotify", href: "https://..." },
     { label: "Apple Music", href: "https://..." },
@@ -50,7 +51,7 @@ Ask for any missing items before editing:
 6. Release date/time and timezone, if it is not already out.
 7. Optional release description and watermark text.
 
-After receiving the materials, add the new release object last, add its assets, and leave all earlier releases intact. Update `homepageFeature` only when the new song or campaign should replace the current homepage feature.
+After receiving the materials, add the new release object last, add its assets, and leave all earlier releases intact. Update `homepageFeature` only when the new song or campaign should replace the current homepage feature. A valid `primaryCta` replaces the pre-release countdown with a prominent direct link.
 
 ## Validation and deployment
 

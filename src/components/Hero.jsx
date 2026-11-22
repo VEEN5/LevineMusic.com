@@ -41,6 +41,7 @@ export default function Hero({ content }) {
   const heroStatus = featuredRelease?.announcement || `${heroTitle} Out Now`;
   const heroVideo = featuredRelease?.heroVideo || featuredRelease?.backgroundVideo || "";
   const heroImage = featuredRelease?.heroImage || featuredRelease?.backgroundImage || "";
+  const primaryCta = featuredRelease?.primaryCta;
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -222,7 +223,7 @@ export default function Hero({ content }) {
                 {heroStatus}
               </p>
             ) : null}
-            {heroStatus && !isReleaseAvailable ? (
+            {heroStatus && !isReleaseAvailable && !primaryCta?.href ? (
               <div
                 className="mt-5 flex w-full max-w-xl flex-wrap items-stretch justify-center gap-2 rounded-2xl border border-white/15 bg-black/55 p-2 shadow-[0_14px_40px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:flex-nowrap sm:gap-3 sm:p-3"
                 aria-label={`Time until ${heroTitle} releases`}
@@ -242,6 +243,16 @@ export default function Hero({ content }) {
                   </div>
                 ))}
               </div>
+            ) : null}
+            {primaryCta?.href ? (
+              <a
+                href={primaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer external"
+                className="button-primary mt-6 min-w-[15rem]"
+              >
+                {primaryCta.label || `Watch ${heroTitle}`}
+              </a>
             ) : null}
           </div>
         ) : null}

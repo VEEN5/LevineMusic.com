@@ -90,6 +90,10 @@ const homepageFeature = {
   backgroundImage: mournCover,
   backgroundVideo: "/mourn-music-video.mp4",
   platformLinks: mournPlatformLinks,
+  primaryCta: {
+    label: "Watch Mourn Music Video",
+    href: "https://youtu.be/C5JJxrbQU_I",
+  },
 };
 
 export const artistContent = {
