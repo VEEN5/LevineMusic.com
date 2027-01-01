@@ -121,7 +121,7 @@ export default function Hero({ content }) {
   }
 
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-10 sm:px-8">
+    <section id="top" className="hero-stage relative flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
         {heroImage ? (
           <img
@@ -147,17 +147,17 @@ export default function Hero({ content }) {
             <source src={heroVideo} type="video/mp4" />
           </video>
         ) : null}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_30%),linear-gradient(180deg,rgba(0,0,0,0.16),rgba(0,0,0,0.42))]" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-[linear-gradient(180deg,transparent,rgba(2,2,2,0.82))]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.06),transparent_30%),linear-gradient(180deg,rgba(0,0,0,0.22),rgba(0,0,0,0.5))]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-[linear-gradient(180deg,transparent,rgba(8,7,6,0.92))]" />
         <div className="grain-layer absolute inset-0" />
       </div>
 
       {content.contact.socialLinks?.length || content.contact.bookingEmail ? (
-        <div className="absolute right-5 top-5 z-20 flex flex-col items-end gap-2 sm:right-8 sm:top-8">
+        <div className="absolute right-5 top-[calc(var(--header-offset)+0.75rem)] z-20 flex flex-col items-end gap-2 sm:right-8">
           {content.contact.bookingEmail ? (
             <a
               href={`mailto:${content.contact.bookingEmail}`}
-              className="rounded-full border border-white/15 bg-black/35 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-stone-100 backdrop-blur-md transition hover:border-white/30 hover:bg-black/45"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-black/35 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-stone-100 backdrop-blur-md transition hover:border-white/30 hover:bg-black/45"
             >
               Contact Levine
             </a>
@@ -168,7 +168,7 @@ export default function Hero({ content }) {
                 type="button"
                 onClick={() => setIsSocialsOpen((isOpen) => !isOpen)}
                 aria-expanded={isSocialsOpen}
-                className="rounded-full border border-white/15 bg-black/35 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-stone-100 backdrop-blur-md transition hover:border-white/30 hover:bg-black/45"
+                className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-black/35 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-stone-100 backdrop-blur-md transition hover:border-white/30 hover:bg-black/45"
               >
                 Levine Socials
               </button>
@@ -180,7 +180,7 @@ export default function Hero({ content }) {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer external"
-                      className="block rounded-xl px-4 py-3 text-[0.72rem] font-bold uppercase tracking-[0.22em] text-stone-100 transition hover:bg-white/10 hover:text-white"
+                      className="block min-h-11 rounded-xl px-4 py-3 text-[0.72rem] font-bold uppercase tracking-[0.22em] text-stone-100 transition hover:bg-white/10 hover:text-white"
                     >
                       {social.label}
                     </a>
@@ -192,9 +192,12 @@ export default function Hero({ content }) {
         </div>
       ) : null}
 
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center pt-10 text-center sm:pt-14">
+      <div className={`relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center sm:pt-10 ${isSocialsOpen ? "pt-56" : "pt-28"}`}>
+        <p className="reveal-up mb-5 text-[0.68rem] font-semibold uppercase tracking-[0.42em] text-gold">
+          {content.labelName}
+        </p>
         <h1 className="text-hero-glow reveal-up relative font-serif text-6xl font-bold uppercase tracking-[0.1em] text-white sm:text-7xl md:text-8xl">
-          <span className="relative inline-block px-2 pb-9 sm:pb-11">
+          <span className="relative inline-block px-2 pb-12 sm:pb-14">
             <span className="relative z-10">{content.artistName}</span>
             <span
               className="hero-reflection pointer-events-none absolute left-1/2 top-[88%] whitespace-nowrap text-[0.5em] font-bold tracking-[0.38em]"
@@ -208,7 +211,7 @@ export default function Hero({ content }) {
           <button
             type="button"
             onClick={handleToggleSound}
-            className="mb-8 mt-6 rounded-full border border-white/15 bg-black/25 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-stone-200 transition hover:border-white/25 hover:bg-black/35"
+            className="mb-8 mt-8 inline-flex min-h-11 items-center rounded-full border border-white/15 bg-black/25 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-stone-200 transition hover:border-white/25 hover:bg-black/35"
           >
             {isMuted ? "Tap for Sound" : "Sound On"}
           </button>
@@ -265,7 +268,7 @@ export default function Hero({ content }) {
                   href={platform.href}
                   target="_blank"
                   rel="noopener noreferrer external"
-                  className="rounded-full border border-white/20 bg-black/25 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.24em] text-stone-100 transition hover:border-white/35 hover:bg-black/35 hover:text-white"
+                  className="chip-link"
                 >
                   {platform.label}
                 </a>
@@ -312,7 +315,7 @@ export default function Hero({ content }) {
                 href={platform.href}
                 target="_blank"
                 rel="noopener noreferrer external"
-                className="rounded-full border border-white/20 bg-black/25 px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.24em] text-stone-100 transition hover:border-white/35 hover:bg-black/35 hover:text-white"
+                className="chip-link"
               >
                 {platform.label}
               </a>

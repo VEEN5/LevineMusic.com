@@ -98,12 +98,19 @@ const homepageFeature = {
 
 export const artistContent = {
   artistName: "Levine",
+  labelName: "Enivel Music",
+  previewNote: "Preview",
   featuredRelease: homepageFeature,
   heroReleaseLinks: artistProfileLinks,
   heroMusicLabel: "Levine's Music",
   showHeroPromo: false,
   showHeroPlatforms: false,
   showHeroCommunity: false,
+  upcomingRelease: {
+    title: "TETHERED",
+    status: "Coming soon",
+    releaseDateLabel: "Friday, January 15, 2027",
+  },
   music: {
     eyebrow: "Latest Release",
     community: {
@@ -115,6 +122,92 @@ export const artistContent = {
   },
   about: {
     bio: "Music for overthinkers. Real emotions, real stories. Built to feel quiet, heavy, and honest.",
+  },
+  engineering: {
+    eyebrow: "Engineering & Mixing",
+    title: "The room behind the record",
+    intro: "Enivel Music is also a place to mix and engineer other artists. Sessions are built in Studio One and Logic, with Waves plugins in the chain.",
+    bookingStatus: "Booking opens soon",
+    inquiryLabel: "Inquire about mixing",
+    services: [
+      {
+        name: "Mixing",
+        note: "Coming soon",
+        detail: "Full-record mixing for artists who want the song to sit with weight, space, and clarity.",
+        coverArt: "/broken-crown-cover-new.jpg",
+      },
+      {
+        name: "Vocal mixing",
+        note: "Coming soon",
+        detail: "Vocal-focused mixing that keeps the performance close, intimate, and in front of the record.",
+        coverArt: "/toxic-little-me-cover-new.jpg",
+      },
+      {
+        name: "Mastering",
+        note: "Coming soon",
+        detail: "Final polish so the mix translates cleanly across streaming, speakers, and headphones.",
+        coverArt: mournCover,
+      },
+    ],
+    tools: ["Studio One", "Logic", "Waves"],
+  },
+  visuals: {
+    eyebrow: "Visuals & Creative",
+    title: "The pictures around the music",
+    intro: "Short films, video edits, portraits, and websites. This is the visual side of the same world.",
+    camera: "Sony a6000",
+    youtube: {
+      label: "Watch on YouTube",
+      href: "https://www.youtube.com/@Levinesmith",
+    },
+    areas: [
+      {
+        name: "Short films & video edits",
+        note: "Coming soon",
+        detail: "Short films and edits shot on a Sony a6000. Selected pieces will live here as they are ready to share.",
+        coverArt: "/almost-there-cover-new.jpg",
+      },
+      {
+        name: "Portrait photography",
+        note: "Coming soon",
+        detail: "Portrait work from the same eye as the films. A gallery will open here when the selects are ready.",
+        coverArt: temptationsCover,
+      },
+      {
+        name: "Web design",
+        note: "Coming soon",
+        detail: "Websites built with the same care as the music. Project notes will be posted here. No client list is published yet.",
+        coverArt: romsCover,
+      },
+    ],
+  },
+  journal: {
+    eyebrow: "Life & Behind the Scenes",
+    title: "Notes from the days around the work",
+    intro: "A quiet journal for the life around the songs, the sessions, and the camera. Entries will land here as they are written.",
+    entries: [
+      {
+        kicker: "Journal",
+        title: "First pages",
+        note: "Coming soon",
+        detail: "Behind-the-scenes notes, stills, and small observations from the work. Nothing is posted yet.",
+        coverArt: "/toxic-little-me-cover-new.jpg",
+      },
+      {
+        kicker: "Studio",
+        title: "Session notes",
+        note: "Coming soon",
+        detail: "A place for the hours around mixing, filming, and finishing a record. Opening with the rest of the journal.",
+        coverArt: "/broken-crown-cover-new.jpg",
+      },
+      {
+        kicker: "Life",
+        title: "Off the clock",
+        note: "Coming soon",
+        detail: "The personal side of the world around Enivel. Kept blank until there is something real to share.",
+        coverArt: "/almost-there-cover-new.jpg",
+      },
+    ],
   },
   contact: {
     bookingEmail: "Levinesmith246@gmail.com",

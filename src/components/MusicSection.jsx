@@ -139,7 +139,7 @@ export default function MusicSection({ content }) {
   }, []);
 
   return (
-    <section ref={sectionRef} id="music" className="relative overflow-hidden scroll-mt-6 py-12 sm:scroll-mt-10 sm:py-16">
+    <section ref={sectionRef} id="music" className="relative overflow-hidden scroll-mt-24 py-16 sm:scroll-mt-28 sm:py-20">
       <div className="absolute inset-0">
         {currentBackgroundImage ? (
           <img
@@ -168,7 +168,7 @@ export default function MusicSection({ content }) {
             <source src={currentBackgroundVideo} type="video/mp4" />
           </video>
         ) : null}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.04),transparent_24%),radial-gradient(circle_at_20%_30%,rgba(143,23,23,0.08),transparent_26%),linear-gradient(180deg,rgba(2,2,2,0.34)_0%,rgba(5,5,5,0.24)_46%,rgba(2,2,2,0.42)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.04),transparent_24%),radial-gradient(circle_at_20%_30%,rgba(143,23,23,0.08),transparent_26%),linear-gradient(180deg,rgba(8,7,6,0.42)_0%,rgba(8,7,6,0.28)_46%,rgba(8,7,6,0.5)_100%)]" />
         <div className="grain-layer absolute inset-0 opacity-10" />
         {activeRelease?.watermark ? (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -180,18 +180,21 @@ export default function MusicSection({ content }) {
       </div>
 
       <div className="section-shell relative z-10 mx-auto max-w-5xl text-center">
-        <div className="flex items-center justify-center gap-4">
+        <p className="mb-8 text-[0.65rem] font-semibold uppercase tracking-[0.38em] text-gold">
+          Enivel Music · Music
+        </p>
+        <div className="flex items-center justify-center gap-3 sm:gap-4">
           {activeReleaseIndex > 0 ? (
             <button
               type="button"
               onClick={() => setActiveReleaseIndex((index) => Math.max(index - 1, 0))}
               aria-label="Go to previous song"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition hover:border-white/30 hover:bg-black/45"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition hover:border-gold/40 hover:bg-black/45"
             >
               <span className="text-xl leading-none">&#8592;</span>
             </button>
           ) : null}
-          <div>
+          <div className="min-w-0">
             <p className="section-kicker justify-center before:hidden text-stone-200">
               {activeRelease?.subtitle || "Music"}
             </p>
@@ -207,14 +210,14 @@ export default function MusicSection({ content }) {
               type="button"
               onClick={() => setActiveReleaseIndex((index) => Math.min(index + 1, releases.length - 1))}
               aria-label="Go to next song"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition hover:border-white/30 hover:bg-black/45"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-black/30 text-white transition hover:border-gold/40 hover:bg-black/45"
             >
               <span className="text-xl leading-none">&#8594;</span>
             </button>
           ) : null}
         </div>
 
-        <div className="mt-8 overflow-hidden rounded-[2rem] border border-white/10 bg-black/35 p-4 shadow-[0_28px_90px_rgba(0,0,0,0.34)] backdrop-blur-md sm:p-6">
+        <div className="mt-8 overflow-hidden rounded-[2rem] border border-white/10 bg-black/40 p-4 shadow-[0_28px_90px_rgba(0,0,0,0.34)] backdrop-blur-md sm:p-6">
           {currentPlatformLinks.length ? (
             <div className="mb-5 flex flex-wrap items-center justify-center gap-3">
               {currentPlatformLinks.map((platform) =>
@@ -224,7 +227,7 @@ export default function MusicSection({ content }) {
                     href={platform.href}
                     target="_blank"
                     rel="noopener noreferrer external"
-                    className="rounded-full border border-white/15 bg-black/30 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-stone-100 transition hover:border-white/25 hover:text-white"
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-black/30 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-stone-100 transition hover:border-gold/35 hover:text-white"
                   >
                     {platform.label}
                   </a>
@@ -233,7 +236,7 @@ export default function MusicSection({ content }) {
                     key={platform.label}
                     type="button"
                     onClick={() => window.alert(platform.status || "Coming soon")}
-                    className="rounded-full border border-white/15 bg-black/30 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-stone-100 transition hover:border-white/25 hover:text-white"
+                    className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-black/30 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-stone-100 transition hover:border-white/25 hover:text-white"
                   >
                     {platform.label}
                   </button>
