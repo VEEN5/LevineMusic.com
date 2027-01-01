@@ -11,9 +11,6 @@ export default function LandingPage({ content, onOpenCover }) {
   const heroImage = featuredRelease?.heroImage || featuredRelease?.backgroundImage || "";
   const releases = content.music?.releases || [];
   const musicCover = releases[releases.length - 1]?.coverArt || heroImage;
-  const engineeringCover = releases.find((release) => release.title === "Broken Crown")?.coverArt || musicCover;
-  const visualsCover = releases.find((release) => release.title === "Almost There")?.coverArt || musicCover;
-  const journalCover = releases.find((release) => release.title === "Toxic Little Me")?.coverArt || musicCover;
 
   useEffect(() => {
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -76,12 +73,13 @@ export default function LandingPage({ content, onOpenCover }) {
     }
   }
 
-  const tiles = [
-    { href: "/music", image: musicCover, kicker: "01", title: "Music", subtitle: "Levine's Music" },
-    { href: "/engineering", image: engineeringCover, kicker: "02", title: "Engineering", subtitle: "Mixing" },
-    { href: "/visuals", image: visualsCover, kicker: "03", title: "Visuals", subtitle: "Films & stills" },
-    { href: "/journal", image: journalCover, kicker: "04", title: "Journal", subtitle: "Behind the scenes" },
-  ];
+  const musicTile = {
+    href: "/music",
+    image: musicCover,
+    kicker: "01",
+    title: "Music",
+    subtitle: "Levine's Music",
+  };
 
   return (
     <section className="landing-stage relative overflow-hidden">
@@ -112,8 +110,8 @@ export default function LandingPage({ content, onOpenCover }) {
         <div className="grain-layer absolute inset-0" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center px-5 pb-10 pt-[calc(var(--header-offset)+1.25rem)] sm:px-8">
-        <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-6xl flex-col items-center justify-center px-5 pb-10 pt-[calc(var(--header-offset)+1.25rem)] sm:px-8">
+        <div className="mb-8 flex w-full max-w-[28rem] flex-col items-center gap-4 text-center">
           <div>
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.42em] text-gold">
               {content.labelName}
@@ -133,20 +131,17 @@ export default function LandingPage({ content, onOpenCover }) {
           ) : null}
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-          {tiles.map((tile) => (
-            <CoverTile
-              key={tile.href}
-              {...tile}
-              onOpen={(event, to) => onOpenCover(event, to, tile)}
-            />
-          ))}
+        <div className="w-full max-w-[22rem] sm:max-w-[26rem] md:max-w-[28rem]">
+          <CoverTile
+            {...musicTile}
+            onOpen={(event, to) => onOpenCover(event, to, musicTile)}
+          />
         </div>
 
         <AppLink
           href="/music"
-          onNavigate={(event, to) => onOpenCover(event, to, tiles[0])}
-          className="button-secondary mt-8 self-start"
+          onNavigate={(event, to) => onOpenCover(event, to, musicTile)}
+          className="button-secondary mt-8"
         >
           {content.heroMusicLabel}
         </AppLink>

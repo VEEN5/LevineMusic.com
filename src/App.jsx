@@ -1,14 +1,11 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import CoverTransition from "./components/CoverTransition";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import { artistContent } from "./data/artistContent";
-import { usePath } from "./lib/router";
-import EngineeringPage from "./pages/EngineeringPage";
-import JournalPage from "./pages/JournalPage";
+import { navigate, usePath } from "./lib/router";
 import LandingPage from "./pages/LandingPage";
 import MusicPage from "./pages/MusicPage";
-import VisualsPage from "./pages/VisualsPage";
 
 export default function App() {
   const path = usePath();
@@ -30,26 +27,17 @@ export default function App() {
   }, []);
 
   const clearTransition = useCallback(() => setTransition(null), []);
+  const isMusicPath = path === "/music" || path.startsWith("/music/");
+
+  useEffect(() => {
+    if (path !== "/" && !isMusicPath) {
+      navigate("/", { replace: true });
+    }
+  }, [path, isMusicPath]);
 
   let page = <LandingPage content={artistContent} onOpenCover={handleOpenCover} />;
-  if (path === "/music" || path.startsWith("/music/")) {
+  if (isMusicPath) {
     page = <MusicPage content={artistContent} path={path} onOpenCover={handleOpenCover} />;
-  } else if (path === "/engineering") {
-    page = (
-      <EngineeringPage
-        content={artistContent.engineering}
-        bookingEmail={artistContent.contact.bookingEmail}
-      />
-    );
-  } else if (path === "/visuals") {
-    page = (
-      <VisualsPage
-        content={artistContent.visuals}
-        bookingEmail={artistContent.contact.bookingEmail}
-      />
-    );
-  } else if (path === "/journal") {
-    page = <JournalPage content={artistContent.journal} />;
   }
 
   return (

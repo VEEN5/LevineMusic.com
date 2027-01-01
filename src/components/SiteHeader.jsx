@@ -9,12 +9,7 @@ export default function SiteHeader({ content }) {
     document.documentElement.classList.toggle("socials-open", isSocialsOpen);
     return () => document.documentElement.classList.remove("socials-open");
   }, [isSocialsOpen]);
-  const links = [
-    { href: "/music", label: "Music" },
-    { href: "/engineering", label: "Engineering" },
-    { href: "/visuals", label: "Visuals" },
-    { href: "/journal", label: "Journal" },
-  ];
+  const links = [{ href: "/music", label: "Music" }];
 
   function openSection(event, to) {
     if (window.location.pathname === to || window.location.pathname.startsWith(`${to}/`)) {
