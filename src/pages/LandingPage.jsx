@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import CoverTile from "../components/CoverTile";
-import AppLink from "../components/AppLink";
 
 export default function LandingPage({ content, onOpenCover }) {
   const videoRef = useRef(null);
@@ -137,14 +136,6 @@ export default function LandingPage({ content, onOpenCover }) {
             onOpen={(event, to) => onOpenCover(event, to, musicTile)}
           />
         </div>
-
-        <AppLink
-          href="/music"
-          onNavigate={(event, to) => onOpenCover(event, to, musicTile)}
-          className="button-secondary mt-8"
-        >
-          {content.heroMusicLabel}
-        </AppLink>
       </div>
     </section>
   );

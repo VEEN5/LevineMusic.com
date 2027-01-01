@@ -98,7 +98,7 @@ const homepageFeature = {
 
 export const artistContent = {
   artistName: "Levine",
-  labelName: "Enivel Records",
+  labelName: "Enivel Music",
   previewNote: "Preview",
   featuredRelease: homepageFeature,
   heroReleaseLinks: artistProfileLinks,
@@ -126,7 +126,7 @@ export const artistContent = {
   engineering: {
     eyebrow: "Engineering & Mixing",
     title: "The room behind the record",
-    intro: "Enivel Records is also a place to mix and engineer other artists. Sessions are built in Studio One and Logic, with Waves plugins in the chain.",
+    intro: "Enivel Music is also a place to mix and engineer other artists. Sessions are built in Studio One and Logic, with Waves plugins in the chain.",
     bookingStatus: "Booking opens soon",
     inquiryLabel: "Inquire about mixing",
     services: [
@@ -176,7 +176,7 @@ export const artistContent = {
       {
         name: "Web design",
         note: "Coming soon",
-        detail: "Websites built with the same care as the records. Project notes will be posted here. No client list is published yet.",
+        detail: "Websites built with the same care as the music. Project notes will be posted here. No client list is published yet.",
         coverArt: romsCover,
       },
     ],

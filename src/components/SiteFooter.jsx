@@ -52,7 +52,7 @@ export default function SiteFooter({ content }) {
           </div>
         </div>
         <p className="text-[0.68rem] uppercase tracking-[0.22em] text-stone-500">
-          Preview of Enivel Records. Existing Levine links stay in place.
+          Preview of Enivel Music. Existing Levine links stay in place.
         </p>
       </div>
     </footer>

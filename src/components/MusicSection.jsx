@@ -181,7 +181,7 @@ export default function MusicSection({ content }) {
 
       <div className="section-shell relative z-10 mx-auto max-w-5xl text-center">
         <p className="mb-8 text-[0.65rem] font-semibold uppercase tracking-[0.38em] text-gold">
-          Enivel Records · Music
+          Enivel Music · Music
         </p>
         <div className="flex items-center justify-center gap-3 sm:gap-4">
           {activeReleaseIndex > 0 ? (

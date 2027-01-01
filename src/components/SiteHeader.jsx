@@ -42,7 +42,7 @@ export default function SiteHeader({ content }) {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 md:justify-end">
-          <nav aria-label="Enivel Records" className="flex flex-wrap items-center gap-x-1 gap-y-0 md:gap-2">
+          <nav aria-label="Enivel Music" className="flex flex-wrap items-center gap-x-1 gap-y-0 md:gap-2">
             {links.map((link) => (
               <AppLink
                 key={link.href}

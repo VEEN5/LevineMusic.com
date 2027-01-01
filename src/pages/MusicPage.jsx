@@ -162,8 +162,8 @@ export default function MusicPage({ content, path, onOpenCover }) {
   return (
     <section ref={sectionRef} className="page-stage relative min-h-[100svh] overflow-hidden">
       <div className="section-shell relative z-10 pb-16 pt-[calc(var(--header-offset)+1.5rem)]">
-        <p className="section-kicker">Enivel Records · Music</p>
-        <h1 className="section-title">The records</h1>
+        <p className="section-kicker">Enivel Music · Music</p>
+        <h1 className="section-title">The music</h1>
         <p className="section-copy text-stone-300">Open a cover to play the song, read the note, and find the links.</p>
 
         {heroTitle ? (
