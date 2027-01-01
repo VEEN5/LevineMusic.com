@@ -1,15 +1,57 @@
-import EngineeringSection from "./components/EngineeringSection";
-import Hero from "./components/Hero";
-import JournalSection from "./components/JournalSection";
-import LabelIntro from "./components/LabelIntro";
-import MusicSection from "./components/MusicSection";
+import { useCallback, useState } from "react";
+import CoverTransition from "./components/CoverTransition";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
-import UpcomingRelease from "./components/UpcomingRelease";
-import VisualsSection from "./components/VisualsSection";
 import { artistContent } from "./data/artistContent";
+import { usePath } from "./lib/router";
+import EngineeringPage from "./pages/EngineeringPage";
+import JournalPage from "./pages/JournalPage";
+import LandingPage from "./pages/LandingPage";
+import MusicPage from "./pages/MusicPage";
+import VisualsPage from "./pages/VisualsPage";
 
 export default function App() {
+  const path = usePath();
+  const [transition, setTransition] = useState(null);
+
+  const handleOpenCover = useCallback((event, to, tile) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setTransition({
+      to,
+      image: tile?.image || "",
+      title: tile?.title || "",
+      rect: {
+        top: rect.top,
+        left: rect.left,
+        width: rect.width,
+        height: rect.height,
+      },
+    });
+  }, []);
+
+  const clearTransition = useCallback(() => setTransition(null), []);
+
+  let page = <LandingPage content={artistContent} onOpenCover={handleOpenCover} />;
+  if (path === "/music" || path.startsWith("/music/")) {
+    page = <MusicPage content={artistContent} path={path} onOpenCover={handleOpenCover} />;
+  } else if (path === "/engineering") {
+    page = (
+      <EngineeringPage
+        content={artistContent.engineering}
+        bookingEmail={artistContent.contact.bookingEmail}
+      />
+    );
+  } else if (path === "/visuals") {
+    page = (
+      <VisualsPage
+        content={artistContent.visuals}
+        bookingEmail={artistContent.contact.bookingEmail}
+      />
+    );
+  } else if (path === "/journal") {
+    page = <JournalPage content={artistContent.journal} />;
+  }
+
   return (
     <div className="relative overflow-hidden bg-ink text-stone-100">
       <div className="pointer-events-none fixed inset-0 opacity-40">
@@ -18,24 +60,9 @@ export default function App() {
       </div>
 
       <SiteHeader content={artistContent} />
-
-      <main className="relative z-10">
-        <Hero content={artistContent} />
-        <LabelIntro content={artistContent} />
-        <MusicSection content={artistContent.music} />
-        <UpcomingRelease release={artistContent.upcomingRelease} />
-        <EngineeringSection
-          content={artistContent.engineering}
-          bookingEmail={artistContent.contact.bookingEmail}
-        />
-        <VisualsSection
-          content={artistContent.visuals}
-          bookingEmail={artistContent.contact.bookingEmail}
-        />
-        <JournalSection content={artistContent.journal} />
-      </main>
-
-      <SiteFooter content={artistContent} />
+      <main className="relative z-10">{page}</main>
+      {path !== "/" ? <SiteFooter content={artistContent} /> : null}
+      <CoverTransition transition={transition} onDone={clearTransition} />
     </div>
   );
 }
